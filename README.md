@@ -6,6 +6,11 @@ Ferramenta web para controle de entrega de **EPIs** (Equipamentos de Proteção 
 
 Aplicação 100% front-end que digitaliza uma rotina comum em áreas industriais: o registro de entrega de EPIs para colaboradores e a verificação de itens de manutenção. Os dados são salvos no `localStorage` do navegador, então o progresso não se perde ao fechar a página.
 
+## Demonstração
+
+![Tela do Checklist](prints/tela_checklist.png)
+*Abas EPI/Manutenção, barra de progresso e checklist por colaborador*
+
 ## Como rodar
 
 ```bash

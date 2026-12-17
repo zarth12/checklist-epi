@@ -2,10 +2,6 @@
 # .gitignore — Checklist EPI e Manutencao
 # =============================================================================
 
-# --- Saidas ---
-prints/*.png
-prints/*.jpg
-
 # --- IDE ---
 .vscode/*
 !.vscode/settings.json
