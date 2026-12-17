@@ -1,0 +1,19 @@
+# =============================================================================
+# .gitignore — Checklist EPI e Manutencao
+# =============================================================================
+
+# --- Saidas ---
+prints/*.png
+prints/*.jpg
+
+# --- IDE ---
+.vscode/*
+!.vscode/settings.json
+.idea/
+
+# --- SO ---
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log

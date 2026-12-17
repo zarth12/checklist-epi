@@ -1,0 +1,406 @@
+/* ═══════════════════════════════════════════════════════════════
+   style.css — Checklist EPI e Manutenção
+   Paleta: Azul Profundo + Cinza + Verde para conclusão
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Reset e base ── */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --azul-escuro: #0B1D33;
+    --azul-medio: #1A3A5C;
+    --azul-claro: #2E6DA4;
+    --cinza-escuro: #1E293B;
+    --cinza-medio: #64748B;
+    --cinza-claro: #94A3B8;
+    --cinza-fundo: #F0F2F5;
+    --branco: #FFFFFF;
+    --borda: #E2E8F0;
+    --verde: #059669;
+    --verde-claro: #D1FAE5;
+    --laranja: #E87722;
+    --sombra: 0 1px 3px rgba(0, 0, 0, 0.08);
+    --raio: 8px;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--cinza-fundo);
+    color: var(--cinza-escuro);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    width: 100%;
+}
+
+/* ── Cabeçalho ── */
+.header {
+    background: var(--azul-escuro);
+    color: var(--branco);
+    padding: 2rem 0 1.5rem;
+}
+
+.header__title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.header__subtitle {
+    font-size: 0.875rem;
+    color: var(--cinza-claro);
+    margin-top: 0.25rem;
+}
+
+/* ── Abas ── */
+.tabs {
+    display: flex;
+    gap: 0;
+    margin-top: -1.25rem;
+    position: relative;
+    z-index: 1;
+}
+
+.tab {
+    flex: 1;
+    padding: 0.875rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: none;
+    background: var(--branco);
+    color: var(--cinza-medio);
+    cursor: pointer;
+    border-radius: var(--raio) var(--raio) 0 0;
+    box-shadow: var(--sombra);
+    transition: color 0.2s, background 0.2s;
+}
+
+.tab:hover {
+    color: var(--azul-medio);
+}
+
+.tab--active {
+    color: var(--azul-escuro);
+    background: var(--branco);
+    border-bottom: 3px solid var(--azul-medio);
+    border-radius: var(--raio) var(--raio) 0 0;
+}
+
+/* ── Conteúdo principal ── */
+.main {
+    flex: 1;
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+}
+
+/* ── Progresso ── */
+.progresso {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--sombra);
+}
+
+.progresso__info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.progresso__contador {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--cinza-escuro);
+}
+
+.progresso__percentual {
+    font-family: "SF Mono", "Fira Code", monospace;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--azul-medio);
+    background: var(--cinza-fundo);
+    padding: 0.25rem 0.625rem;
+    border-radius: 4px;
+}
+
+.progresso__barra-fundo {
+    height: 8px;
+    background: var(--cinza-fundo);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progresso__barra-preenchida {
+    height: 100%;
+    background: linear-gradient(90deg, var(--azul-medio), var(--azul-claro));
+    border-radius: 4px;
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+.progresso__barra-preenchida.completa {
+    background: var(--verde);
+}
+
+/* ── Lista de itens ── */
+.lista {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* ── Card de colaborador ── */
+.colaborador {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    overflow: hidden;
+}
+
+.colaborador__cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    background: var(--cinza-fundo);
+    border-bottom: 1px solid var(--borda);
+}
+
+.colaborador__nome {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--azul-escuro);
+}
+
+.colaborador__status {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.625rem;
+    border-radius: 12px;
+    background: var(--cinza-fundo);
+    color: var(--cinza-medio);
+    border: 1px solid var(--borda);
+}
+
+.colaborador__status.completo {
+    background: var(--verde-claro);
+    color: var(--verde);
+    border-color: transparent;
+}
+
+.colaborador__itens {
+    padding: 0.5rem 0;
+}
+
+/* ── Item individual ── */
+.item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 1.25rem;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.item:hover {
+    background: var(--cinza-fundo);
+}
+
+.item + .item {
+    border-top: 1px solid var(--cinza-fundo);
+}
+
+/* Checkbox customizado */
+.item__checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--cinza-claro);
+    border-radius: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+    position: relative;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.item__checkbox:hover {
+    border-color: var(--azul-claro);
+}
+
+.item__checkbox:checked {
+    background: var(--verde);
+    border-color: var(--verde);
+}
+
+.item__checkbox:checked::after {
+    content: "✓";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.item__texto {
+    font-size: 0.9375rem;
+    color: var(--cinza-escuro);
+    flex: 1;
+}
+
+.item__checkbox:checked + .item__texto {
+    color: var(--cinza-claro);
+    text-decoration: line-through;
+}
+
+/* ── Botões ── */
+.acoes {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--raio);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn--primario {
+    background: var(--azul-medio);
+    color: var(--branco);
+}
+
+.btn--primario:hover {
+    background: var(--azul-escuro);
+}
+
+.btn--secundario {
+    background: var(--branco);
+    color: var(--cinza-medio);
+    border: 1px solid var(--borda);
+}
+
+.btn--secundario:hover {
+    background: var(--cinza-fundo);
+    color: var(--cinza-escuro);
+}
+
+.btn--copiar {
+    background: var(--azul-medio);
+    color: var(--branco);
+    padding: 0.5rem 1rem;
+    font-size: 0.8125rem;
+}
+
+.btn--copiar:hover {
+    background: var(--azul-escuro);
+}
+
+.btn--copiar.copiado {
+    background: var(--verde);
+}
+
+/* ── Caixa de resumo ── */
+.resumo {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 1.25rem;
+    margin-top: 1.5rem;
+    box-shadow: var(--sombra);
+}
+
+.resumo__cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.resumo__titulo {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--cinza-escuro);
+}
+
+.resumo__texto {
+    width: 100%;
+    padding: 0.875rem;
+    font-family: "SF Mono", "Fira Code", monospace;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--cinza-escuro);
+    background: var(--cinza-fundo);
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* ── Rodapé ── */
+.footer {
+    text-align: center;
+    padding: 1.25rem;
+    font-size: 0.75rem;
+    color: var(--cinza-claro);
+    border-top: 1px solid var(--borda);
+    background: var(--branco);
+}
+
+/* ── Responsivo ── */
+@media (max-width: 600px) {
+    .header__title {
+        font-size: 1.25rem;
+    }
+
+    .tabs {
+        margin-top: -1rem;
+    }
+
+    .acoes {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .colaborador__cabecalho {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-start;
+    }
+}

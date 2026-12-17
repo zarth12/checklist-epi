@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checklist EPI e Manutenção</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- CABEÇALHO                                               -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <header class="header">
+        <div class="container">
+            <h1 class="header__title">Checklist Operacional</h1>
+            <p class="header__subtitle">Controle de entrega de EPIs e itens de manutenção</p>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- ABAS DE MODO                                            -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <nav class="tabs container">
+        <button class="tab tab--active" data-modo="epi" id="tab-epi">
+            EPI
+        </button>
+        <button class="tab" data-modo="manutencao" id="tab-manutencao">
+            Manutenção
+        </button>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- CONTEÚDO PRINCIPAL                                      -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <main class="main container">
+
+        <!-- Barra de progresso -->
+        <section class="progresso" id="secao-progresso">
+            <div class="progresso__info">
+                <span class="progresso__contador" id="contador">0 de 0 itens concluídos</span>
+                <span class="progresso__percentual" id="percentual">0%</span>
+            </div>
+            <div class="progresso__barra-fundo">
+                <div class="progresso__barra-preenchida" id="barra-progresso" style="width: 0%"></div>
+            </div>
+        </section>
+
+        <!-- Lista de itens (EPI) -->
+        <section class="lista" id="lista-epi">
+            <!-- Preenchido por JavaScript -->
+        </section>
+
+        <!-- Lista de itens (Manutenção) -->
+        <section class="lista" id="lista-manutencao" style="display: none;">
+            <!-- Preenchido por JavaScript -->
+        </section>
+
+        <!-- Botões de ação -->
+        <section class="acoes">
+            <button class="btn btn--primario" id="btn-resumo">
+                Gerar Resumo
+            </button>
+            <button class="btn btn--secundario" id="btn-limpar">
+                Limpar Tudo
+            </button>
+        </section>
+
+        <!-- Caixa de resumo (oculta por padrão) -->
+        <section class="resumo" id="caixa-resumo" style="display: none;">
+            <div class="resumo__cabecalho">
+                <h2 class="resumo__titulo">Resumo para copiar</h2>
+                <button class="btn btn--copiar" id="btn-copiar">Copiar</button>
+            </div>
+            <textarea class="resumo__texto" id="texto-resumo" readonly rows="8"></textarea>
+        </section>
+
+    </main>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- RODAPÉ                                                  -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <footer class="footer">
+        <p>Checklist Operacional — Desenvolvido por Bruno Gabriel Schuster Zarth</p>
+    </footer>
+
+    <!-- Script principal -->
+    <script src="script.js"></script>
+</body>
+</html>
